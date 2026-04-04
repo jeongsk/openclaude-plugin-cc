@@ -73,12 +73,11 @@ export function spawnProcess(binary, args, options = {}) {
     let stderr = "";
     let timedOut = false;
 
-    const timer = options.timeout
-      ? setTimeout(() => {
-          timedOut = true;
-          child.kill("SIGTERM");
-        }, options.timeout)
-      : null;
+    const timeoutMs = options.timeout ?? 30 * 60 * 1000; // 30 minutes default
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill("SIGTERM");
+    }, timeoutMs);
 
     child.stdout.setEncoding("utf8");
     child.stderr.setEncoding("utf8");
@@ -94,16 +93,16 @@ export function spawnProcess(binary, args, options = {}) {
     });
 
     child.on("close", (code) => {
-      if (timer) clearTimeout(timer);
+      clearTimeout(timer);
       if (timedOut) {
-        reject(new Error(`Process timed out after ${options.timeout}ms`));
+        reject(new Error(`Process timed out after ${timeoutMs}ms`));
         return;
       }
       resolve({ status: code ?? 1, stdout, stderr, pid: child.pid });
     });
 
     child.on("error", (error) => {
-      if (timer) clearTimeout(timer);
+      clearTimeout(timer);
       reject(error);
     });
   });
