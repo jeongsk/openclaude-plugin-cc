@@ -138,6 +138,5 @@ export function resolveJobFile(cwd, jobId) {
 }
 
 export function resolveJobLogFile(cwd, jobId) {
-  ensureStateDir(cwd);
   return path.join(resolveJobsDir(cwd), `${jobId}.log`);
 }
