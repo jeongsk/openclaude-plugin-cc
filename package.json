@@ -1,0 +1,14 @@
+{
+  "name": "@anpigon/openclaude-plugin-cc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Use OpenClaude from Claude Code for multi-model code review and task delegation.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

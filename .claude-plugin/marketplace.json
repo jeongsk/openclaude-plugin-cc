@@ -1,0 +1,21 @@
+{
+  "name": "openclaude-cc",
+  "owner": {
+    "name": "anpigon"
+  },
+  "metadata": {
+    "description": "Use OpenClaude from Claude Code for multi-model code review and task delegation.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "oc",
+      "description": "Use OpenClaude from Claude Code for multi-model code review and task delegation.",
+      "version": "0.1.0",
+      "author": {
+        "name": "anpigon"
+      },
+      "source": "./plugins/oc"
+    }
+  ]
+}
