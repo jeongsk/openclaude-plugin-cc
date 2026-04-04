@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "Overall review summary"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "enum": ["critical", "warning", "suggestion", "praise"]
+          },
+          "file": { "type": "string" },
+          "line": { "type": "integer" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "suggestion": { "type": "string" }
+        },
+        "required": ["severity", "title", "description"]
+      }
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "filesReviewed": { "type": "integer" },
+        "issuesFound": { "type": "integer" },
+        "critical": { "type": "integer" },
+        "warnings": { "type": "integer" },
+        "suggestions": { "type": "integer" }
+      }
+    },
+    "model": {
+      "type": "string",
+      "description": "Model used for this review"
+    },
+    "provider": {
+      "type": "string",
+      "description": "Provider used for this review"
+    }
+  },
+  "required": ["summary", "issues"]
+}
