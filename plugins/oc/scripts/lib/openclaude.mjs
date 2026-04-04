@@ -97,7 +97,9 @@ export async function runReview(cwd, options) {
  */
 export async function runTask(cwd, options) {
   const env = buildProviderEnv(options);
-  return spawnProcess("openclaude", ["-p", options.prompt], {
+  const args = ["-p", options.prompt];
+  if (options.resumeLast) args.push("--resume-last");
+  return spawnProcess("openclaude", args, {
     cwd,
     env,
     timeout: TASK_TIMEOUT,

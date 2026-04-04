@@ -190,10 +190,12 @@ async function handleTask(argv) {
   appendJobLog(logFile, `Starting task: ${taskPrompt.slice(0, 100)}`);
 
   try {
+    const resumeLast = options.resume || options["resume-last"];
     const result = await runTask(cwd, {
       prompt: taskPrompt,
       provider: options.provider,
       model: options.model,
+      resumeLast: Boolean(resumeLast),
       onStderr: (data) => appendJobLog(logFile, data.trim())
     });
 
@@ -318,7 +320,8 @@ async function main() {
 }
 
 // Only run main when executed directly (not imported in tests)
-if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
+import { fileURLToPath } from "node:url";
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   main().catch((error) => {
     process.stderr.write(`${error.message}\n`);
     process.exit(1);
